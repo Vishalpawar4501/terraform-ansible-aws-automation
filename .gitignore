@@ -1,0 +1,5 @@
+.terraform/
+.tfstate
+.tfstate.backup
+terra-key-ansible
+terra-key-ansible.pub
