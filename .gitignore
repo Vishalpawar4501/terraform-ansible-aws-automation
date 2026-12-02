@@ -1,6 +1,6 @@
 .terraform/
-.tfstate
-.tfstate.backup
+*.tfstate
+*.tfstate.*
 terra-key-ansible
 terra-key-ansible.pub
 terraform.tfstate.backup
