@@ -5,6 +5,7 @@ provider "registry.terraform.io/hashicorp/aws" {
   version     = "6.74.0"
   constraints = "~> 6.0"
   hashes = [
+    "h1:2a7QTSHAM8wQ+D3TaIFXH3hvryLzLBLo42L1EVG0meU=",
     "h1:BT+sqgXa/XnH4zgVgG2ZEda3WVr6wSJyJbcv64hBTtg=",
     "h1:Dfsai0dzNgnVpwKmyQrU3djZFj4LUGtkmx/V+CMT3Gk=",
     "h1:s6iMtUCBdHdVlaiAkjpwqtcmgMRKSDQzeMQLtKWZVW0=",
