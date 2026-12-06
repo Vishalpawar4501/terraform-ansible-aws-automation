@@ -1,122 +1,204 @@
-Terraform and Ansible Based AWS Infrastructure Automation
+Terraform + Ansible AWS Infrastructure Automation
 
-Project Overview
+📌 Project Overview
 
-This project demonstrates automated AWS infrastructure provisioning using Terraform and configuration management using Ansible.
+This project demonstrates AWS infrastructure provisioning using Terraform and configuration management using Ansible.
 
-Terraform is used to create AWS infrastructure, including VPC, subnets, security groups, and EC2 instances. Ansible connects to the EC2 Ubuntu instance through SSH and automates software installation and server configuration.
+Terraform is used to create AWS infrastructure, while Ansible is used to automate server configuration and management.
 
-The main goal is to understand Infrastructure as Code (IaC), configuration management, and cloud infrastructure automation.
+The main objective of this project is to understand Infrastructure as Code (IaC), cloud automation, and configuration management in a real-world AWS environment.
 
-Architecture Workflow
+🎯 Project Objectives
 
-Developer (VS Code) | v Terraform (Infrastructure as Code) | v AWS Infrastructure (VPC + Subnet + Security Group) | v EC2 Ubuntu Instance | v Ansible Controller (SSH Connection) | v Ansible Playbook | v Nginx Installation & Configuration | v Nginx Web Server | v Successful Deployment
+- Automate AWS infrastructure provisioning using Terraform.
+- Configure and manage EC2 instances using Ansible.
+- Establish SSH connectivity between Ansible and EC2.
+- Automate Linux server configuration.
+- Understand Infrastructure as Code (IaC).
+- Reduce manual configuration tasks.
+- Implement cloud automation practices.
 
-Technologies Used
+🛠️ Technologies Used
 
-AWS
-Terraform
-Ansible
-Ubuntu Linux
-EC2
-VPC
-Security Groups
-SSH
-Nginx
-Visual Studio Code
-Git & GitHub
-Project Objectives
+Technology| Purpose
+AWS| Cloud Infrastructure
+Terraform| Infrastructure Provisioning
+Ansible| Configuration Management
+Amazon EC2| Virtual Server
+Linux / Ubuntu| Operating System
+AWS CLI| AWS Command Line Interface
+SSH| Secure Remote Connection
+Git & GitHub| Version Control
+VS Code| Development Environment
 
-Provision AWS infrastructure using Terraform.
-Create and configure AWS VPC resources.
-Launch an Ubuntu EC2 instance.
-Establish SSH connectivity between Ansible and EC2.
-Automate server configuration using Ansible Playbooks.
-Install and configure Nginx automatically.
-Understand cloud infrastructure automation.
-Project Structure
+🏗️ Project Architecture
 
-terraform-ansible-automation/ │ ├── terraform/ │ ├── main.tf │ ├── variables.tf │ ├── outputs.tf │ └── terraform.tfvars.example │ ├── ansible/ │ ├── inventory.ini │ ├── ansible.cfg │ └── playbook.yml │ ├── images/ │ ├── terraform-apply.png │ ├── ec2-instance.png │ ├── ansible-ping.png │ ├── ansible-playbook.png │ ├── nginx-webpage.png │ └── architecture.png │ ├── .gitignore └── README.md
+        Developer
+            |
+            |
+        VS Code
+            |
+            |
+         Terraform
+            |
+            |
+       AWS Provider
+            |
+            |
+        AWS Cloud
+            |
+            |
+       EC2 Instance
+            |
+            |
+       SSH Connection
+            |
+            |
+         Ansible
+            |
+            |
+    Server Configuration
+            |
+            |
+     Managed EC2 Server
 
-Implementation Steps
+📂 Project Structure
 
-AWS Infrastructure Provisioning
-Used Terraform to provision AWS resources such as:
+terraform-ansible-aws-automation/
+│
+├── terraform/
+│   ├── main.tf
+│   ├── provider.tf
+│   ├── variables.tf
+│   ├── outputs.tf
+│   └── terraform.tfvars.example
+│
+├── ansible/
+│   ├── inventory.ini
+│   ├── ansible.cfg
+│   ├── playbook.yml
+│   └── roles/
+│
+├── scripts/
+│
+├── images/
+│   ├── architecture.png
+│   ├── terraform-init.png
+│   ├── terraform-apply.png
+│   ├── ec2-instance.png
+│   └── ansible-ping.png
+│
+├── .gitignore
+└── README.md
 
-VPC
-Subnet
-Internet Gateway
-Route Table
-Security Group
-EC2 Ubuntu Instance
-SSH Configuration
-Configured SSH connectivity between the Ansible control machine and the AWS EC2 Ubuntu instance using an SSH key pair.
+⚙️ Tools and Configuration
 
-Ansible Connectivity Test
-Verified the connection with Ansible Ping Module.
+1. Terraform
 
-ansible all -i inventory.ini -m ping
+Terraform is used to provision AWS infrastructure.
 
-Expected output:
+Tasks performed:
 
-SUCCESS "ping": "pong"
+- Configure AWS provider.
+- Create AWS resources.
+- Provision EC2 instances.
+- Configure infrastructure using Terraform.
+- Manage infrastructure lifecycle.
 
-Ansible Playbook Execution
-Used an Ansible Playbook to automate Nginx installation and configuration on the EC2 instance.
+2. Ansible
 
-ansible-playbook -i inventory.ini playbook.yml
+Ansible is used for configuration management and automation.
 
-Nginx Deployment
-Verified the deployment by accessing the EC2 public IP address through a web browser.
+Tasks performed:
 
-Project Screenshots
+- Configure Ansible.
+- Create inventory file.
+- Establish SSH connectivity.
+- Execute Ansible ping module.
+- Automate remote server management.
 
-Terraform Infrastructure
+3. AWS EC2
 
-"Terraform Apply" (images/terraform-apply.png)
+Amazon EC2 provides the virtual server used for infrastructure and configuration management tasks.
 
-AWS EC2 Instance
+🚀 Implementation Steps
 
-"EC2 Instance" (images/ec2-instance.png)
+Step 1: Configure AWS CLI
 
-Ansible Ping
+aws configure
 
-"Ansible Ping" (images/ansible-ping.png)
+Step 2: Initialize Terraform
 
-Ansible Playbook Execution
+terraform init
 
-"Ansible Playbook" (images/ansible-playbook.png)
+Step 3: Validate Terraform Configuration
 
-Nginx Web Server
+terraform validate
 
-"Nginx Webpage" (images/nginx-webpage.png)
+Step 4: Review Infrastructure Plan
 
-Architecture Diagram
+terraform plan
 
-"Architecture" (images/architecture.png)
+Step 5: Deploy AWS Infrastructure
 
-Key Learnings
+terraform apply
 
-Infrastructure as Code using Terraform.
-AWS infrastructure provisioning.
-Linux server administration.
-SSH authentication and connectivity.
-Ansible inventory and playbook management.
-Automated software installation and configuration.
-Nginx web server deployment.
-Cloud infrastructure automation.
-Future Improvements
+Step 6: Configure Ansible Inventory
 
-Implement CI/CD pipeline using GitHub Actions.
-Integrate monitoring using AWS CloudWatch.
-Use Ansible roles for better project organization.
-Implement private subnet architecture.
-Author
+Add the EC2 public IP address and SSH connection details to the inventory file.
+
+Step 7: Test Ansible Connectivity
+
+ansible all -m ping
+
+A successful ping response confirms that Ansible can communicate with the managed host.
+
+Step 8: Run Ansible Playbook
+
+ansible-playbook playbook.yml
+
+🔐 Security Best Practices
+
+- Use IAM permissions with least privilege.
+- Protect SSH private keys.
+- Never upload AWS credentials to GitHub.
+- Restrict inbound security group rules.
+- Use secure SSH connections.
+- Keep sensitive information out of version control.
+
+📸 Project Screenshots
+
+The following screenshots demonstrate the project implementation:
+
+1. Terraform Initialization
+2. Terraform Infrastructure Deployment
+3. AWS EC2 Instance
+4. Ansible Ping Successful
+5. Ansible Playbook Execution
+6. AWS Infrastructure Architecture Diagram
+
+💡 Key Learning Outcomes
+
+- Practical AWS infrastructure provisioning.
+- Terraform fundamentals and automation.
+- Ansible configuration management.
+- Linux server administration.
+- SSH connectivity and remote execution.
+- Infrastructure as Code (IaC).
+- Cloud automation workflow.
+
+👨‍💻 Author
 
 Vishal Pawar
 
-B.Tech – Artificial Intelligence & Machine Learning
+Aspiring AWS Cloud Engineer | BTech AIML
 
-Aspiring AWS Cloud Engineer | Cloud & DevOps Enthusiast
+Technical Skills: AWS | Linux | Networking | Terraform | Ansible | Docker | Git & GitHub
 
-GitHub: "https://github.com/Vishalpawar4501"
+📌 Project Status
+
+Completed / In Progress — update according to the actual implementation.
+
+📄 License
+
+This project is licensed under the MIT License.
