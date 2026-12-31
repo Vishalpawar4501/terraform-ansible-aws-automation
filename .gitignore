@@ -5,3 +5,4 @@ terra-key-ansible
 terra-key-ansible.pub
 terraform.tfstate.backup
 terraform.tfstate
+hosts
