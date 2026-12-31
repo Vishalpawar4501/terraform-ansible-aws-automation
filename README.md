@@ -1,204 +1,175 @@
-Terraform + Ansible AWS Infrastructure Automation
+🚀 Infrastructure Automation using Terraform & Ansible
 
-📌 Project Overview
+This project demonstrates automated AWS infrastructure provisioning and configuration management using Terraform and Ansible.
 
-This project demonstrates AWS infrastructure provisioning using Terraform and configuration management using Ansible.
+Terraform is used to provision AWS cloud resources, while Ansible automates server configuration and application setup.
 
-Terraform is used to create AWS infrastructure, while Ansible is used to automate server configuration and management.
-
-The main objective of this project is to understand Infrastructure as Code (IaC), cloud automation, and configuration management in a real-world AWS environment.
+The main goal is to reduce manual infrastructure management, improve deployment consistency, and understand Infrastructure as Code (IaC).
 
 🎯 Project Objectives
 
-- Automate AWS infrastructure provisioning using Terraform.
-- Configure and manage EC2 instances using Ansible.
-- Establish SSH connectivity between Ansible and EC2.
-- Automate Linux server configuration.
-- Understand Infrastructure as Code (IaC).
-- Reduce manual configuration tasks.
-- Implement cloud automation practices.
-
+☁️ Automate AWS infrastructure provisioning.
+🏗️ Create VPC and networking resources using Terraform.
+🖥️ Provision EC2 instances.
+🔐 Configure secure SSH connectivity.
+⚙️ Automate server configuration using Ansible.
+🔄 Reduce manual server administration.
+📦 Implement Infrastructure as Code practices.
 🛠️ Technologies Used
 
-Technology| Purpose
-AWS| Cloud Infrastructure
-Terraform| Infrastructure Provisioning
-Ansible| Configuration Management
-Amazon EC2| Virtual Server
-Linux / Ubuntu| Operating System
-AWS CLI| AWS Command Line Interface
-SSH| Secure Remote Connection
-Git & GitHub| Version Control
-VS Code| Development Environment
+Technology| Purpose ☁️ AWS| Cloud Infrastructure 🏗️ Terraform| Infrastructure Provisioning ⚙️ Ansible| Configuration Management 🐧 Linux| Server Administration 🔑 SSH| Secure Server Access 💻 VS Code| Development Environment 🔧 Git & GitHub| Version Control
 
-🏗️ Project Architecture
+🏛️ Architecture
 
-        Developer
-            |
-            |
-        VS Code
-            |
-            |
-         Terraform
-            |
-            |
-       AWS Provider
-            |
-            |
-        AWS Cloud
-            |
-            |
-       EC2 Instance
-            |
-            |
-       SSH Connection
-            |
-            |
-         Ansible
-            |
-            |
-    Server Configuration
-            |
-            |
-     Managed EC2 Server
-
+       Developer
+           |
+           |
+      VS Code
+           |
+           |
+        Terraform
+           |
+           |
+      AWS Cloud
+           |
+    +-------------+
+    |     VPC     |
+    +-------------+
+           |
+    +-------------+
+    | Public      |
+    | Subnet      |
+    +-------------+
+           |
+    +-------------+
+    | EC2 Instance|
+    +-------------+
+           |
+        SSH
+           |
+        Ansible
+           |
+    +-------------+
+    | Configure   |
+    | Linux Server|
+    +-------------+
+           |
+    Automated Server
+     Configuration
 📂 Project Structure
 
-terraform-ansible-aws-automation/
-│
-├── terraform/
-│   ├── main.tf
-│   ├── provider.tf
-│   ├── variables.tf
-│   ├── outputs.tf
-│   └── terraform.tfvars.example
-│
-├── ansible/
-│   ├── inventory.ini
-│   ├── ansible.cfg
-│   ├── playbook.yml
-│   └── roles/
-│
-├── scripts/
-│
-├── images/
-│   ├── architecture.png
-│   ├── terraform-init.png
-│   ├── terraform-apply.png
-│   ├── ec2-instance.png
-│   └── ansible-ping.png
-│
-├── .gitignore
-└── README.md
+Infrastructure-Automation/ │ ├── terraform/ │ ├── main.tf │ ├── variables.tf │ ├── outputs.tf │ ├── provider.tf │ └── terraform.tfvars.example │ ├── ansible/ │ ├── inventory.ini │ └── playbook.yml │ ├── images/ │ ├── architecture.png │ ├── terraform.png │ ├── aws-ec2.png │ └── ansible.png │ ├── .gitignore └── README.md
 
-⚙️ Tools and Configuration
+Note: Update this structure to match your actual repository files.
 
-1. Terraform
+⚙️ Implementation Steps
 
-Terraform is used to provision AWS infrastructure.
+1️⃣ AWS Infrastructure Provisioning
 
-Tasks performed:
+Terraform is used to create AWS resources such as:
 
-- Configure AWS provider.
-- Create AWS resources.
-- Provision EC2 instances.
-- Configure infrastructure using Terraform.
-- Manage infrastructure lifecycle.
+VPC
+Public and Private Subnets
+Internet Gateway
+Route Tables
+Security Groups
+EC2 Instance
+2️⃣ Terraform Commands
 
-2. Ansible
-
-Ansible is used for configuration management and automation.
-
-Tasks performed:
-
-- Configure Ansible.
-- Create inventory file.
-- Establish SSH connectivity.
-- Execute Ansible ping module.
-- Automate remote server management.
-
-3. AWS EC2
-
-Amazon EC2 provides the virtual server used for infrastructure and configuration management tasks.
-
-🚀 Implementation Steps
-
-Step 1: Configure AWS CLI
-
-aws configure
-
-Step 2: Initialize Terraform
+Initialize Terraform:
 
 terraform init
 
-Step 3: Validate Terraform Configuration
+Validate configuration:
 
 terraform validate
 
-Step 4: Review Infrastructure Plan
+Review infrastructure plan:
 
 terraform plan
 
-Step 5: Deploy AWS Infrastructure
+Deploy infrastructure:
 
 terraform apply
 
-Step 6: Configure Ansible Inventory
+3️⃣ Ansible Configuration Management
 
-Add the EC2 public IP address and SSH connection details to the inventory file.
+Ansible is used to connect to the EC2 instance through SSH and automate server configuration.
 
-Step 7: Test Ansible Connectivity
+Check connectivity:
 
-ansible all -m ping
+ansible all -i inventory.ini -m ping
 
-A successful ping response confirms that Ansible can communicate with the managed host.
+Execute the playbook:
 
-Step 8: Run Ansible Playbook
+ansible-playbook -i inventory.ini playbook.yml
 
-ansible-playbook playbook.yml
+4️⃣ Infrastructure Cleanup
 
-🔐 Security Best Practices
+After completing the project, AWS resources can be deleted using:
 
-- Use IAM permissions with least privilege.
-- Protect SSH private keys.
-- Never upload AWS credentials to GitHub.
-- Restrict inbound security group rules.
-- Use secure SSH connections.
-- Keep sensitive information out of version control.
+terraform destroy
 
 📸 Project Screenshots
 
-The following screenshots demonstrate the project implementation:
+🏗️ Terraform Infrastructure
 
-1. Terraform Initialization
-2. Terraform Infrastructure Deployment
-3. AWS EC2 Instance
-4. Ansible Ping Successful
-5. Ansible Playbook Execution
-6. AWS Infrastructure Architecture Diagram
+"Terraform Infrastructure" (images/terraform.png)
 
-💡 Key Learning Outcomes
+☁️ AWS EC2 Instance
 
-- Practical AWS infrastructure provisioning.
-- Terraform fundamentals and automation.
-- Ansible configuration management.
-- Linux server administration.
-- SSH connectivity and remote execution.
-- Infrastructure as Code (IaC).
-- Cloud automation workflow.
+"AWS EC2" (images/aws-ec2.png)
 
+⚙️ Ansible Automation
+
+"Ansible Automation" (images/ansible.png)
+
+🏛️ Architecture Diagram
+
+"Architecture" (images/architecture.png)
+
+🔐 Security Considerations
+
+Use SSH key-based authentication.
+Avoid exposing private keys.
+Restrict SSH access to trusted IP addresses.
+Never upload AWS access keys or secrets to GitHub.
+Use IAM permissions following least-privilege principles.
+📚 Key Learnings
+
+Through this project, I learned:
+
+AWS infrastructure management.
+Terraform Infrastructure as Code.
+Ansible configuration management.
+Linux server administration.
+SSH connectivity and remote server management.
+Git and GitHub version control.
+Cloud infrastructure automation.
+🚀 Future Improvements
+
+🔄 Implement CI/CD using GitHub Actions.
+🐳 Integrate Docker for application deployment.
+📊 Add monitoring using CloudWatch.
+🔒 Implement advanced IAM security.
+☸️ Explore Kubernetes deployment.
 👨‍💻 Author
 
 Vishal Pawar
 
-Aspiring AWS Cloud Engineer | BTech AIML
+🎓 B.Tech – Artificial Intelligence & Machine Learning
 
-Technical Skills: AWS | Linux | Networking | Terraform | Ansible | Docker | Git & GitHub
+☁️ Aspiring AWS Cloud Engineer | DevOps Enthusiast
 
-📌 Project Status
+Technical Interests:
 
-Completed / In Progress — update according to the actual implementation.
+AWS Cloud Computing
+Infrastructure as Code
+Linux Administration
+DevOps Automation
+Cloud Infrastructure
+🔗 GitHub: (https://github.com/Vishalpawar4501)
 
-📄 License
+⭐ If you find this project useful, feel free to star this repository!
 
-This project is licensed under the MIT License.
+Built with ❤️ by Vishal Pawar
