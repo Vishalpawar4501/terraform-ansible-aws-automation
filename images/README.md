@@ -1,185 +1,211 @@
-Terraform and Ansible Based AWS Infrastructure Automation
+🚀 Infrastructure Automation using Terraform & Ansible
 
-Project Overview
+This project demonstrates automated AWS infrastructure provisioning and configuration management using Terraform and Ansible.
 
-This project demonstrates automated AWS infrastructure provisioning using Terraform and configuration management using Ansible.
+Terraform is used to provision AWS cloud resources, while Ansible automates server configuration and application setup.
 
-Terraform is used to create AWS infrastructure, including VPC, subnets, security groups, and EC2 instances. Ansible connects to the EC2 Ubuntu instance through SSH and automates software installation and server configuration.
+The main goal is to reduce manual infrastructure management, improve deployment consistency, and understand Infrastructure as Code (IaC).
 
-The main goal is to understand Infrastructure as Code (IaC), configuration management, and cloud infrastructure automation.
+🎯 Project Objectives
 
-Architecture Workflow
+- ☁️ Automate AWS infrastructure provisioning.
+- 🏗️ Create VPC and networking resources using Terraform.
+- 🖥️ Provision EC2 instances.
+- 🔐 Configure secure SSH connectivity.
+- ⚙️ Automate server configuration using Ansible.
+- 🔄 Reduce manual server administration.
+- 📦 Implement Infrastructure as Code practices.
 
-Developer (VS Code)
-        |
-        v
-Terraform (Infrastructure as Code)
-        |
-        v
-AWS Infrastructure
-(VPC + Subnet + Security Group)
-        |
-        v
-EC2 Ubuntu Instance
-        |
-        v
-Ansible Controller
-(SSH Connection)
-        |
-        v
-Ansible Playbook
-        |
-        v
-Nginx Installation & Configuration
-        |
-        v
-Nginx Web Server
-        |
-        v
-Successful Deployment
+🛠️ Technologies Used
 
-Technologies Used
+Technology| Purpose
+☁️ AWS| Cloud Infrastructure
+🏗️ Terraform| Infrastructure Provisioning
+⚙️ Ansible| Configuration Management
+🐧 Linux| Server Administration
+🔑 SSH| Secure Server Access
+💻 VS Code| Development Environment
+🔧 Git & GitHub| Version Control
 
-- AWS
-- Terraform
-- Ansible
-- Ubuntu Linux
-- EC2
-- VPC
-- Security Groups
-- SSH
-- Nginx
-- Visual Studio Code
-- Git & GitHub
+🏛️ Architecture
 
-Project Objectives
+           Developer
+               |
+               |
+          VS Code
+               |
+               |
+            Terraform
+               |
+               |
+          AWS Cloud
+               |
+        +-------------+
+        |     VPC     |
+        +-------------+
+               |
+        +-------------+
+        | Public      |
+        | Subnet      |
+        +-------------+
+               |
+        +-------------+
+        | EC2 Instance|
+        +-------------+
+               |
+            SSH
+               |
+            Ansible
+               |
+        +-------------+
+        | Configure   |
+        | Linux Server|
+        +-------------+
+               |
+        Automated Server
+         Configuration
 
-- Provision AWS infrastructure using Terraform.
-- Create and configure AWS VPC resources.
-- Launch an Ubuntu EC2 instance.
-- Establish SSH connectivity between Ansible and EC2.
-- Automate server configuration using Ansible Playbooks.
-- Install and configure Nginx automatically.
-- Understand cloud infrastructure automation.
+📂 Project Structure
 
-Project Structure
-
-terraform-ansible-automation/
+Infrastructure-Automation/
 │
 ├── terraform/
 │   ├── main.tf
 │   ├── variables.tf
 │   ├── outputs.tf
+│   ├── provider.tf
 │   └── terraform.tfvars.example
 │
 ├── ansible/
 │   ├── inventory.ini
-│   ├── ansible.cfg
 │   └── playbook.yml
 │
 ├── images/
-│   ├── terraform-apply.png
-│   ├── ec2-instance.png
-│   ├── ansible-ping.png
-│   ├── ansible-playbook.png
-│   ├── nginx-webpage.png
-│   └── architecture.png
+│   ├── architecture.png
+│   ├── terraform.png
+│   ├── aws-ec2.png
+│   └── ansible.png
 │
 ├── .gitignore
 └── README.md
 
-Implementation Steps
+Note: Update this structure to match your actual repository files.
 
-1. AWS Infrastructure Provisioning
+⚙️ Implementation Steps
 
-Used Terraform to provision AWS resources such as:
+1️⃣ AWS Infrastructure Provisioning
+
+Terraform is used to create AWS resources such as:
 
 - VPC
-- Subnet
+- Public and Private Subnets
 - Internet Gateway
-- Route Table
-- Security Group
-- EC2 Ubuntu Instance
+- Route Tables
+- Security Groups
+- EC2 Instance
 
-2. SSH Configuration
+2️⃣ Terraform Commands
 
-Configured SSH connectivity between the Ansible control machine and the AWS EC2 Ubuntu instance using an SSH key pair.
+Initialize Terraform:
 
-3. Ansible Connectivity Test
+terraform init
 
-Verified the connection with Ansible Ping Module.
+Validate configuration:
+
+terraform validate
+
+Review infrastructure plan:
+
+terraform plan
+
+Deploy infrastructure:
+
+terraform apply
+
+3️⃣ Ansible Configuration Management
+
+Ansible is used to connect to the EC2 instance through SSH and automate server configuration.
+
+Check connectivity:
 
 ansible all -i inventory.ini -m ping
 
-Expected output:
-
-SUCCESS
-"ping": "pong"
-
-4. Ansible Playbook Execution
-
-Used an Ansible Playbook to automate Nginx installation and configuration on the EC2 instance.
+Execute the playbook:
 
 ansible-playbook -i inventory.ini playbook.yml
 
-5. Nginx Deployment
+4️⃣ Infrastructure Cleanup
 
-Verified the deployment by accessing the EC2 public IP address through a web browser.
+After completing the project, AWS resources can be deleted using:
 
-Project Screenshots
+terraform destroy
 
-Terraform Infrastructure
+📸 Project Screenshots
 
-"Terraform Apply" (images/terraform-apply.png)
+🏗️ Terraform Infrastructure
 
-AWS EC2 Instance
+"Terraform Infrastructure" (images/terraform.png)
 
-"EC2 Instance" (images/ec2-instance.png)
+☁️ AWS EC2 Instance
 
-Ansible Ping
+"AWS EC2" (images/aws-ec2.png)
 
-"Ansible Ping" (images/ansible-ping.png)
+⚙️ Ansible Automation
 
-Ansible Playbook Execution
+"Ansible Automation" (images/ansible.png)
 
-"Ansible Playbook" (images/ansible-playbook.png)
-
-Nginx Web Server
-
-"Nginx Webpage" (images/nginx-webpage.png)
-
-Architecture Diagram
+🏛️ Architecture Diagram
 
 "Architecture" (images/architecture.png)
 
-Key Learnings
+🔐 Security Considerations
 
-- Infrastructure as Code using Terraform.
-- AWS infrastructure provisioning.
+- Use SSH key-based authentication.
+- Avoid exposing private keys.
+- Restrict SSH access to trusted IP addresses.
+- Never upload AWS access keys or secrets to GitHub.
+- Use IAM permissions following least-privilege principles.
+
+📚 Key Learnings
+
+Through this project, I learned:
+
+- AWS infrastructure management.
+- Terraform Infrastructure as Code.
+- Ansible configuration management.
 - Linux server administration.
-- SSH authentication and connectivity.
-- Ansible inventory and playbook management.
-- Automated software installation and configuration.
-- Nginx web server deployment.
+- SSH connectivity and remote server management.
+- Git and GitHub version control.
 - Cloud infrastructure automation.
 
-Future Improvements
+🚀 Future Improvements
 
-- Implement CI/CD pipeline using GitHub Actions.
-- Integrate monitoring using AWS CloudWatch.
-- Use Ansible roles for better project organization.
-- Implement private subnet architecture.
+- 🔄 Implement CI/CD using GitHub Actions.
+- 🐳 Integrate Docker for application deployment.
+- 📊 Add monitoring using CloudWatch.
+- 🔒 Implement advanced IAM security.
+- ☸️ Explore Kubernetes deployment.
 
-Author
+👨‍💻 Author
 
 Vishal Pawar
 
-B.Tech – Artificial Intelligence & Machine Learning
+🎓 B.Tech – Artificial Intelligence & Machine Learning
 
-Aspiring AWS Cloud Engineer | Cloud & DevOps Enthusiast
+☁️ Aspiring AWS Cloud Engineer | DevOps Enthusiast
 
-GitHub: "https://github.com/Vishalpawar4501"
+Technical Interests:
+
+- AWS Cloud Computing
+- Infrastructure as Code
+- Linux Administration
+- DevOps Automation
+- Cloud Infrastructure
+
+🔗 GitHub:  (https://github.com/Vishalpawar4501)
 
 ---
 
-Disclaimer: This project is created for educational and hands-on cloud infrastructure automation practice. AWS resources may incur charges depending on usage.
+⭐ If you find this project useful, feel free to star this repository!
+
+Built with ❤️ by Vishal Pawar
